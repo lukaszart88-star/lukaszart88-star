@@ -41,7 +41,7 @@ All processing is local to the browser or test runtime. No network calls from th
 
 ## Test evidence
 
-The suite contains 48 deterministic regression tests for valid and malformed input, duplicate/conflict handling, review gates, retrieval relevance, abstention, citation checking and evaluation totals. See the test source and GitHub Actions for independent execution results. No fabricated performance or customer outcomes are claimed.
+The suite contains 56 deterministic regression tests for valid and malformed input, duplicate/conflict handling, review gates, retrieval relevance, abstention, citation checking and evaluation totals. See the test source and GitHub Actions for independent execution results. No fabricated performance or customer outcomes are claimed.
 
 ## Interactive review
 
@@ -64,3 +64,7 @@ The calculator in [the live lab](https://lukaszart88-star.github.io/lukaszart88-
 | AI response quality | Approved labeled examples and explicit failure criteria | Evaluation harness, failure analysis, report |
 
 These are proposed engagements, not past client case studies. Confirm feasibility, data handling, budget, timing and acceptance criteria before any contract. Contact through [VEMISU AI](https://vemisu.io/).
+
+## Project discovery brief
+
+[Generate a brief](https://lukaszart88-star.github.io/lukaszart88-star/#brief) using service type, current workflow, tools, target outcome, indicative budget and timeline. Each service maps to proposed deliverables and acceptance criteria. Input validation rejects oversized or invalid fields. The browser creates a downloadable text document; no submission, remote storage, email or quotation is generated. Users must avoid confidential data. All commercial commitments require separate agreement. Automated tests cover the brief generator; browser UI tests are separate.
