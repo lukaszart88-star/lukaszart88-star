@@ -1,0 +1,73 @@
+{
+  "name": "Business request triage — synthetic evidence demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e2839a4f-9924-42c1-a565-0d58e61b79ad",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{requests:[{\"id\":\"req-001\",\"category\":\"support\",\"severity\":\"medium\",\"summary\":\"Account access issue\"},{\"id\":\"req-002\",\"category\":\"security\",\"severity\":\"high\",\"summary\":\"Suspicious sign-in\"},{\"id\":\"req-001\",\"category\":\"support\",\"severity\":\"medium\",\"summary\":\"Account access issue\"}]}}];"
+      },
+      "id": "b77d4718-a81f-4654-8e90-238dfeb210da",
+      "name": "Synthetic requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function routeRequests(items) {\n  if (!Array.isArray(items) || items.length > 100) throw new Error(\"Expected at most 100 requests.\");\n  const seen = new Map();\n  const routes = {support:\"Customer Support\",billing:\"Finance\",sales:\"Sales\",security:\"Security\"};\n  return items.map((item,index)=>{\n    const invalid = reason => ({index,status:\"rejected\",reason});\n    if (!item || typeof item!==\"object\" || Array.isArray(item)) return invalid(\"Expected an object\");\n    const {id,category,severity,summary}=item;\n    if(typeof id!==\"string\" || !/^[A-Za-z0-9_-]{1,64}$/.test(id)) return invalid(\"Invalid request ID\");\n    if(!Object.hasOwn(routes,category)) return invalid(\"Unsupported category\");\n    if(![\"low\",\"medium\",\"high\",\"critical\"].includes(severity)) return invalid(\"Invalid severity\");\n    if(typeof summary!==\"string\" || !summary.trim() || summary.length>500) return invalid(\"Summary must be 1–500 characters\");\n    const fingerprint=JSON.stringify([category,severity,summary.trim()]);\n    if(seen.has(id)) return {index,id,status:seen.get(id)===fingerprint?\"duplicate\":\"conflict\",reason:\"Existing request ID\"};\n    seen.set(id,fingerprint);\n    const review=category===\"security\"||category===\"billing\"||severity===\"critical\";\n    const priority=category===\"security\"||severity===\"critical\"?\"P1\":severity===\"high\"?\"P2\":severity===\"medium\"?\"P3\":\"P4\";\n    return {index,id,status:\"routed\",queue:routes[category],priority,humanReview:review,action:review?\"review-required\":\"queue-only\"};\n  });\n}\nconst items = $input.all();\nif(items.length !== 1) throw new Error('Expected one batch');\nreturn [{json:{results:routeRequests(items[0].json.requests)},pairedItem:{item:0}}];"
+      },
+      "id": "3c376c30-3aab-4b17-8f1f-7a65c7bb6711",
+      "name": "Validate and route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic requests": {
+      "main": [
+        [
+          {
+            "node": "Validate and route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
