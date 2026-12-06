@@ -17,4 +17,6 @@ jobs:
       - run: node --check docs/engine.mjs
       - run: node --check docs/app.mjs
       - run: node --check docs/scenarios.mjs
+      - run: node --check docs/value.mjs
+      - run: node --check docs/brief.mjs
       - run: node --test tests/*.test.mjs
