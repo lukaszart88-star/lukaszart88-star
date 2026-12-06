@@ -26,6 +26,18 @@ Three executable reference implementations, designed around concrete operational
 
 **[Launch the interactive lab](https://lukaszart88-star.github.io/lukaszart88-star/):** responsive browser application with editable JSON inputs, six business scenario presets, live result summaries, structured outputs and downloadable JSON reports. [Interface source](./docs/index.html) · [Architecture and local setup](./docs/TECHNICAL.md)
 
+## From business problem to implementation
+
+**[Estimate the value of automation](https://lukaszart88-star.github.io/lukaszart88-star/#value)** · **[Download the n8n starter](./docs/n8n-request-triage.json)** · **[Review proposed paid pilots](./docs/TECHNICAL.md#proposed-paid-pilots)**
+
+| Business need | Proposed engagement | Evidence |
+|---|---|---|
+| Manual intake and triage | Workflow automation pilot | [Interactive router](https://lukaszart88-star.github.io/lukaszart88-star/#workspace), n8n starter |
+| Slow access to policy knowledge | Knowledge retrieval pilot | Ranked evidence, abstention demo |
+| Inconsistent AI answers | AI quality evaluation pilot | Repeatable test harness and failure diagnostics |
+
+The n8n starter is a credential-free manual workflow; live n8n execution is not yet verified. The value calculator estimates economic value, not guaranteed cash savings. Pilot scope and commercial terms are agreed individually.
+
 ### Reproduce the engineering checks
 
 ```bash
@@ -37,7 +49,7 @@ python3 -m http.server 8080 --directory docs
 
 Open `http://localhost:8080` to explore the three demos.
 
-- 40 deterministic regression cases covering normal inputs, invalid inputs, review gates, duplicate handling, retrieval and evaluation.
+- 48 deterministic regression cases covering normal inputs, invalid inputs, review gates, duplicate handling, retrieval and evaluation.
 - No paid APIs, credentials or dependency installation required.
 - Explicit boundaries: the demos do not call live models, create external tickets or represent production customer deployments. The reference implementations were developed with AI assistance.
 
