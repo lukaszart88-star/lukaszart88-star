@@ -6,7 +6,7 @@
 
 Business Development Manager, [VEMISU AI](https://vemisu.io/) · Founder, [Stay Strong](https://staystronguniversity.com/)
 
-[Engineering portfolio](./docs/TECHNICAL.md) · [Source code](./docs/engine.mjs) · [Regression tests](./tests/engine.test.mjs) · [CI results](https://github.com/lukaszart88-star/lukaszart88-star/actions)
+[Live interactive demos](https://lukaszart88-star.github.io/lukaszart88-star/) · [Engineering portfolio](./docs/TECHNICAL.md) · [Source code](./docs/engine.mjs) · [Regression tests](./tests/engine.test.mjs) · [CI results](https://github.com/lukaszart88-star/lukaszart88-star/actions)
 
 </div>
 
@@ -22,7 +22,7 @@ Three executable reference implementations, designed around concrete operational
 | **Evidence Retrieval Lab** | Ranked lexical retrieval, source attribution, insufficient-evidence handling | [Implementation](./docs/engine.mjs) |
 | **Response Evaluation Harness** | Deterministic quality checks, citation allowlists, failure diagnostics | [Implementation](./docs/engine.mjs) |
 
-**Interactive interface:** responsive browser application with editable JSON inputs, execution controls and structured outputs. [Interface source](./docs/index.html) · [Architecture and local setup](./docs/TECHNICAL.md)
+**[Launch the interactive lab](https://lukaszart88-star.github.io/lukaszart88-star/):** responsive browser application with editable JSON inputs, execution controls and structured outputs. [Interface source](./docs/index.html) · [Architecture and local setup](./docs/TECHNICAL.md)
 
 ### Reproduce the engineering checks
 
