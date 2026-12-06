@@ -7,7 +7,7 @@ These reference implementations use synthetic data. They are not client engageme
 Requirements: Node.js 22+ for automated tests, or a modern browser for the interface. No package installation, API keys or external services.
 
 ```sh
-node --test tests/engine.test.mjs
+node --test tests/*.test.mjs
 ```
 
 Serve the `docs/` directory with any static HTTP server, for example `python3 -m http.server 8080 --directory docs`, then open http://localhost:8080.
@@ -41,4 +41,8 @@ All processing is local to the browser or test runtime. No network calls from th
 
 ## Test evidence
 
-The suite contains 31 deterministic regression assertions for valid and malformed input, duplicate/conflict handling, review gates, retrieval relevance, abstention, citation checking and evaluation totals. See the test source and GitHub Actions for independent execution results. No fabricated performance or customer outcomes are claimed.
+The suite contains 40 deterministic regression tests for valid and malformed input, duplicate/conflict handling, review gates, retrieval relevance, abstention, citation checking and evaluation totals. See the test source and GitHub Actions for independent execution results. No fabricated performance or customer outcomes are claimed.
+
+## Interactive review
+
+Six synthetic business scenarios (two per system), summary metrics, editable JSON, reset controls and local JSON result export. Editing input clears stale results. The download contains the selected mode and result only. Do not enter confidential or personal data in public demonstrations.
