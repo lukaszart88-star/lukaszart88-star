@@ -12,6 +12,8 @@ Business Development Manager, [VEMISU AI](https://vemisu.io/) · Founder, [Stay 
 
 ---
 
+[![Engineering checks](https://github.com/lukaszart88-star/lukaszart88-star/actions/workflows/engineering-checks.yml/badge.svg)](https://github.com/lukaszart88-star/lukaszart88-star/actions/workflows/engineering-checks.yml)
+
 ## Engineering Evidence Lab
 
 Three executable reference implementations, designed around concrete operational problems. Each uses synthetic data, explicit acceptance criteria and reproducible outputs.
@@ -22,20 +24,20 @@ Three executable reference implementations, designed around concrete operational
 | **Evidence Retrieval Lab** | Ranked lexical retrieval, source attribution, insufficient-evidence handling | [Implementation](./docs/engine.mjs) |
 | **Response Evaluation Harness** | Deterministic quality checks, citation allowlists, failure diagnostics | [Implementation](./docs/engine.mjs) |
 
-**[Launch the interactive lab](https://lukaszart88-star.github.io/lukaszart88-star/):** responsive browser application with editable JSON inputs, execution controls and structured outputs. [Interface source](./docs/index.html) · [Architecture and local setup](./docs/TECHNICAL.md)
+**[Launch the interactive lab](https://lukaszart88-star.github.io/lukaszart88-star/):** responsive browser application with editable JSON inputs, six business scenario presets, live result summaries, structured outputs and downloadable JSON reports. [Interface source](./docs/index.html) · [Architecture and local setup](./docs/TECHNICAL.md)
 
 ### Reproduce the engineering checks
 
 ```bash
 git clone https://github.com/lukaszart88-star/lukaszart88-star.git
 cd lukaszart88-star
-node --test tests/engine.test.mjs
+node --test tests/*.test.mjs
 python3 -m http.server 8080 --directory docs
 ```
 
 Open `http://localhost:8080` to explore the three demos.
 
-- 31 deterministic regression cases covering normal inputs, invalid inputs, review gates, duplicate handling, retrieval and evaluation.
+- 40 deterministic regression cases covering normal inputs, invalid inputs, review gates, duplicate handling, retrieval and evaluation.
 - No paid APIs, credentials or dependency installation required.
 - Explicit boundaries: the demos do not call live models, create external tickets or represent production customer deployments. The reference implementations were developed with AI assistance.
 
