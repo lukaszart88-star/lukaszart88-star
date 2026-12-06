@@ -14,6 +14,12 @@ Business Development Manager, [VEMISU AI](https://vemisu.io/) · Founder, [Stay 
 
 [![Engineering checks](https://github.com/lukaszart88-star/lukaszart88-star/actions/workflows/engineering-checks.yml/badge.svg)](https://github.com/lukaszart88-star/lukaszart88-star/actions/workflows/engineering-checks.yml)
 
+## Start a business project
+
+**[Prepare a project brief](https://lukaszart88-star.github.io/lukaszart88-star/#brief)** · **[Calculate potential value](https://lukaszart88-star.github.io/lukaszart88-star/#value)** · **[Discuss a project with VEMISU AI](https://vemisu.io/)**
+
+For agencies and businesses: define one operational problem, review a working reference implementation, estimate economic value and agree a scoped paid pilot with measurable acceptance criteria. A local project brief generator creates a downloadable discovery document without sending or storing client data remotely.
+
 ## Engineering Evidence Lab
 
 Three executable reference implementations, designed around concrete operational problems. Each uses synthetic data, explicit acceptance criteria and reproducible outputs.
@@ -49,7 +55,7 @@ python3 -m http.server 8080 --directory docs
 
 Open `http://localhost:8080` to explore the three demos.
 
-- 48 deterministic regression cases covering normal inputs, invalid inputs, review gates, duplicate handling, retrieval and evaluation.
+- 56 deterministic regression cases covering normal inputs, invalid inputs, review gates, duplicate handling, retrieval and evaluation.
 - No paid APIs, credentials or dependency installation required.
 - Explicit boundaries: the demos do not call live models, create external tickets or represent production customer deployments. The reference implementations were developed with AI assistance.
 
