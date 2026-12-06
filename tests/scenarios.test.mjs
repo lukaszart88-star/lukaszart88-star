@@ -12,3 +12,16 @@ test("coverage rounded",()=>assert.equal(summarize("knowledge",{status:"evidence
 test("evaluation dashboard",()=>assert.deepEqual(summarize("evaluation",evaluateResponses(scenarios.evaluation[0].input)).map(x=>x.value),[2,1,1,"50%"]));
 test("evaluation citation scenario",()=>assert.equal(evaluateResponses(scenarios.evaluation[1].input).results[1].citationMissing,true));
 test("unknown mode rejected",()=>assert.throws(()=>summarize("unknown",{})));
+
+import {estimate} from "../docs/value.mjs";
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+const base={volume:1000,minutes:6,costPerHour:30,automatedShare:60,monthlyCost:200,setupCost:1600};
+test("baseline value calculation",()=>assert.deepEqual(estimate(base),{hoursReleased:60,grossLaborValue:1800,netMonthlyValue:1600,firstYearValue:17600,paybackMonths:1}));
+test("no net benefit means no payback",()=>assert.equal(estimate({...base,monthlyCost:2000}).paybackMonths,null));
+test("zero adoption",()=>assert.equal(estimate({...base,automatedShare:0}).hoursReleased,0));
+test("invalid percentage",()=>assert.throws(()=>estimate({...base,automatedShare:101})));
+test("invalid cost",()=>assert.throws(()=>estimate({...base,setupCost:-1})));
+test("non-finite volume rejected",()=>assert.throws(()=>estimate({...base,volume:Infinity})));
+test("strings rejected",()=>assert.throws(()=>estimate({...base,minutes:"6"})));
+test("n8n exported code nodes with mock adapter",()=>{const wf=JSON.parse(readFileSync(new URL("../docs/n8n-request-triage.json",import.meta.url),"utf8"));assert.equal(wf.active,false);assert.equal(wf.nodes.length,3);const run=(code,context={})=>vm.runInNewContext("(function(){"+code+"})()",context,{timeout:1000});const items=run(wf.nodes[1].parameters.jsCode);const output=run(wf.nodes[2].parameters.jsCode,{$input:{all:()=>items}});assert.equal(JSON.stringify(output[0].json.results.map(r=>r.status)),JSON.stringify(["routed","routed","duplicate"]));assert.equal(output[0].json.results[1].humanReview,true);});
