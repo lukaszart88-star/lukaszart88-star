@@ -1,0 +1,18 @@
+{
+  "invoices": [
+    {
+      "vendor": "Demo Supplies",
+      "invoice_id": "A-001",
+      "net": "100.00",
+      "tax": "10.00",
+      "total": "110.00"
+    },
+    {
+      "vendor": "Demo Supplies",
+      "invoice_id": "A-001",
+      "net": "100.00",
+      "tax": "10.00",
+      "total": "109.00"
+    }
+  ]
+}
