@@ -1,0 +1,40 @@
+{
+  "title": "Operations Toolkit",
+  "description": "Select a tool and paste authorized structured JSON input.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tool": {
+      "title": "Tool",
+      "type": "string",
+      "description": "Utility to run",
+      "editor": "select",
+      "enum": [
+        "invoice-audit",
+        "reconciliation",
+        "quote-compare",
+        "api-triage",
+        "json-validator"
+      ],
+      "enumTitles": [
+        "Invoice Duplicate & Totals Audit",
+        "Invoice / Payment Reconciliation",
+        "Supplier Quote Comparator",
+        "HTTP Error Triage",
+        "JSON Validator & Formatter"
+      ],
+      "default": "invoice-audit"
+    },
+    "payload": {
+      "title": "Payload JSON",
+      "type": "string",
+      "description": "JSON object as text. Synthetic sample below; do not submit secrets.",
+      "editor": "textarea",
+      "prefill": "{\n  \"invoices\": [\n    {\n      \"vendor\": \"Example\",\n      \"invoice_id\": \"A1\",\n      \"net\": \"100.00\",\n      \"tax\": \"10.00\",\n      \"total\": \"109.00\"\n    }\n  ]\n}"
+    }
+  },
+  "required": [
+    "tool",
+    "payload"
+  ]
+}
