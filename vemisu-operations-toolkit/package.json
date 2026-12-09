@@ -1,0 +1,17 @@
+{
+  "name": "vemisu-operations-toolkit",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test core.test.mjs",
+    "actor": "node actor.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "apify": "^3.4.0"
+  }
+}
