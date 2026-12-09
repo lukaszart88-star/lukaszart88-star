@@ -32,6 +32,7 @@ jobs:
         run: |
           mkdir -p _site/vemisu-operations-toolkit
           cp vemisu-operations-toolkit/index.html _site/vemisu-operations-toolkit/index.html
+          cp vemisu-operations-toolkit/index.html _site/index.html
           touch _site/.nojekyll
           node --input-type=module <<'JS'
           import fs from 'node:fs';
