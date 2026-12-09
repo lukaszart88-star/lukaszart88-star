@@ -1,0 +1,79 @@
+{
+  "version": "1.1.0",
+  "pricingStatus": "proposed; no checkout",
+  "tools": [
+    {
+      "id": "invoice-audit",
+      "title": "Invoice Duplicate & Totals Audit",
+      "description": "Check structured invoice rows for duplicate vendor/reference pairs and discrepancies between net + tax and total.",
+      "price": 49,
+      "example": {
+        "invoices": [
+          {
+            "vendor": "Example",
+            "invoice_id": "A1",
+            "net": "100.00",
+            "tax": "10.00",
+            "total": "109.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reconciliation",
+      "title": "Invoice / Payment Reconciliation",
+      "description": "Match exact invoice and payment references and flag unpaid, unmatched and amount mismatch exceptions.",
+      "price": 79,
+      "example": {
+        "invoices": [
+          {
+            "id": "A1",
+            "amount": "100.00"
+          }
+        ],
+        "payments": [
+          {
+            "id": "A1",
+            "amount": "90.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quote-compare",
+      "title": "Supplier Quote Comparator",
+      "description": "Rank supplier quotes by total unit cost, shipping and setup in one currency.",
+      "price": 39,
+      "example": {
+        "currency": "USD",
+        "units": 10,
+        "quotes": [
+          {
+            "supplier": "A",
+            "unit_price": "10.00",
+            "shipping": "5.00",
+            "setup": "0.00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "api-triage",
+      "title": "HTTP Error Triage",
+      "description": "Generate an HTTP-status troubleshooting checklist; heuristic, not root-cause proof.",
+      "price": 29,
+      "example": {
+        "status": 429
+      }
+    },
+    {
+      "id": "json-validator",
+      "title": "JSON Validator & Formatter",
+      "description": "Validate JSON syntax and format valid input without inventing missing values.",
+      "price": 19,
+      "example": {
+        "text": "{\"ok\":true}"
+      }
+    }
+  ]
+}
