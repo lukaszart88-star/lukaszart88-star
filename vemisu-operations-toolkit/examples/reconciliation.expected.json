@@ -1,0 +1,23 @@
+[
+  {
+    "id": "A-001",
+    "invoice": "110.00",
+    "payment": "109.00",
+    "status": "amount_mismatch",
+    "difference": "-1.00"
+  },
+  {
+    "id": "A-002",
+    "invoice": "40.00",
+    "payment": null,
+    "status": "unpaid",
+    "difference": null
+  },
+  {
+    "id": "A-003",
+    "invoice": null,
+    "payment": "15.00",
+    "status": "unmatched_payment",
+    "difference": null
+  }
+]
