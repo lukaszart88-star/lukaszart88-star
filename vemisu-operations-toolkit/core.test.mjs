@@ -1,0 +1,13 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {execute,catalog} from './core.mjs';
+for(const x of catalog)test('example: '+x.id,()=>assert.notEqual(execute(x.id,x.example),undefined));
+test('invalid JSON',()=>assert.equal(execute('json-validator',{text:'{bad'}).valid,false));
+test('invoice duplicate collision avoided',()=>{const r=execute('invoice-audit',{invoices:[{vendor:'a|b',invoice_id:'c',net:'1',tax:'0',total:'1'},{vendor:'a',invoice_id:'b|c',net:'1',tax:'0',total:'1'}]});assert.equal(r[1].duplicate,false)});
+test('invoice duplicate detected',()=>{const row={vendor:'A',invoice_id:'1',net:'1',tax:'0',total:'1'};assert.equal(execute('invoice-audit',{invoices:[row,row]})[1].duplicate,true)});
+test('invoice cents exact',()=>assert.equal(execute('invoice-audit',catalog[0].example)[0].difference,'-1.00'));
+test('reconciliation mismatch',()=>assert.equal(execute('reconciliation',catalog[1].example)[0].status,'amount_mismatch'));
+test('reconciliation duplicate rejected',()=>assert.throws(()=>execute('reconciliation',{invoices:[{id:'x',amount:'1'},{id:'x',amount:'1'}],payments:[]})));
+test('quote total',()=>assert.equal(execute('quote-compare',catalog[2].example)[0].total,'105.00'));
+test('quote overflow',()=>assert.throws(()=>execute('quote-compare',{currency:'USD',units:100000,quotes:[{supplier:'X',unit_price:'9999999999.99',shipping:'0',setup:'0'}]})));
+test('rate limit',()=>assert.equal(execute('api-triage',{status:429}).category,'rate_limit'));
+test('bad status',()=>assert.throws(()=>execute('api-triage',{status:999})));
+test('unknown tool',()=>assert.throws(()=>execute('unknown',{})));
