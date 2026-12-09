@@ -1,0 +1,20 @@
+[
+  {
+    "vendor": "Demo Supplies",
+    "invoice_id": "A-001",
+    "duplicate": false,
+    "expected": "110.00",
+    "reported": "110.00",
+    "difference": "0.00",
+    "review": false
+  },
+  {
+    "vendor": "Demo Supplies",
+    "invoice_id": "A-001",
+    "duplicate": true,
+    "expected": "110.00",
+    "reported": "109.00",
+    "difference": "-1.00",
+    "review": true
+  }
+]
