@@ -1,0 +1,62 @@
+name: VEMISU Premium — static storefront
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'vemisu-operations-toolkit/index.html'
+      - 'vemisu-operations-toolkit/core.mjs'
+      - 'vemisu-operations-toolkit/core.test.mjs'
+      - '.github/workflows/vemisu-premium-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: vemisu-premium-pages
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify business logic
+        run: node --test vemisu-operations-toolkit/core.test.mjs
+      - name: Verify storefront script and prepare isolated public files
+        run: |
+          mkdir -p _site/vemisu-operations-toolkit
+          cp vemisu-operations-toolkit/index.html _site/vemisu-operations-toolkit/index.html
+          touch _site/.nojekyll
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import vm from 'node:vm';
+          import assert from 'node:assert/strict';
+          const html=fs.readFileSync('_site/vemisu-operations-toolkit/index.html','utf8');
+          const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+          assert.equal(scripts.length,1);
+          new vm.Script(scripts[0][1]);
+          assert.equal((html.match(/https:\/\/apify\.com\/genial_dawnglow\//g)||[]).length,5);
+          assert.ok(html.includes('Operations workbench'));
+          assert.ok(!/<script[^>]+src=/i.test(html));
+          console.log('STOREFRONT_STATIC_CHECKS_PASS');
+          JS
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages if enabled
+        uses: actions/deploy-pages@v4
+        id: deployment
