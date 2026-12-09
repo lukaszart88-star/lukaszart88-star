@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "vemisu-operations-toolkit",
+  "title": "VEMISU Operations Toolkit",
+  "description": "Validate invoices, match payments, compare quotes, triage HTTP errors and validate JSON.",
+  "version": "1.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}
