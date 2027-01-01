@@ -18,6 +18,8 @@ Business Development Manager, [VEMISU AI](https://vemisu.io/) · Founder, [Stay 
 
 **[Prepare a project brief](https://lukaszart88-star.github.io/lukaszart88-star/#brief)** · **[Calculate potential value](https://lukaszart88-star.github.io/lukaszart88-star/#value)** · **[Discuss a project with VEMISU AI](https://vemisu.io/)**
 
+[Calculate QR service costs for a restaurant or hotel](https://lukaszart88-star.github.io/lukaszart88-star/qr/) · Compare four 30-day tools and try the demos.
+
 For agencies and businesses: define one operational problem, review a working reference implementation, estimate economic value and agree a scoped paid pilot with measurable acceptance criteria. A local project brief generator creates a downloadable discovery document without sending or storing client data remotely.
 
 ## Engineering Evidence Lab
