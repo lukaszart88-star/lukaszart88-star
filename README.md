@@ -20,6 +20,8 @@ Business Development Manager, [VEMISU AI](https://vemisu.io/) · Founder, [Stay 
 
 [Calculate QR service costs for a restaurant or hotel](https://lukaszart88-star.github.io/lukaszart88-star/qr/) · Compare four 30-day tools and try the demos.
 
+[Preview social posts with VEMISU Beach Look](https://vemisu-creator-asia.deftgull6.chatgpt.site/models/en) · Try your brand on 30 fictional AI models and share a shortlist. Free preview. Ask about the $29 offline kit for one brand.
+
 For agencies and businesses: define one operational problem, review a working reference implementation, estimate economic value and agree a scoped paid pilot with measurable acceptance criteria. A local project brief generator creates a downloadable discovery document without sending or storing client data remotely.
 
 ## Engineering Evidence Lab
