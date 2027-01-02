@@ -16,6 +16,8 @@ Business Development Manager, [VEMISU AI](https://vemisu.io/) · Founder, [Stay 
 
 ## Start a business project
 
+[Find a VEMISU digital product](https://lukaszart88-star.github.io/lukaszart88-star/shop/) · Filter by business need, compare USD prices and open the product on Fourthwall. [Polski](https://lukaszart88-star.github.io/lukaszart88-star/shop/?lang=pl) · [中文](https://lukaszart88-star.github.io/lukaszart88-star/shop/?lang=zh-Hans) · [日本語](https://lukaszart88-star.github.io/lukaszart88-star/shop/?lang=ja)
+
 **[Prepare a project brief](https://lukaszart88-star.github.io/lukaszart88-star/#brief)** · **[Calculate potential value](https://lukaszart88-star.github.io/lukaszart88-star/#value)** · **[Discuss a project with VEMISU AI](https://vemisu.io/)**
 
 [Calculate QR service costs for a restaurant or hotel](https://lukaszart88-star.github.io/lukaszart88-star/qr/) · Compare four 30-day tools and try the demos.
